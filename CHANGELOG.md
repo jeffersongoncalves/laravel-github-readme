@@ -2,6 +2,12 @@
 
 All notable changes to `laravel-github-readme` will be documented in this file.
 
+## v2.1.5 - 2026-12-12
+
+### Fixed
+
+- Entity-encoded absolute URLs in README `<img src>` / `<a href>` (e.g. `https:&#x2F;&#x2F;github.com&#x2F;x.png` from sponsor bots) are no longer treated as relative and prefixed with the raw.githubusercontent base (#36).
+
 ## v2.1.4 - 2026-11-09
 
 ### Fixed
