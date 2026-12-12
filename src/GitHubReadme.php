@@ -327,7 +327,7 @@ class GitHubReadme
                 // Only one of the three quoting-style groups is non-empty.
                 $href = trim($m[2].$m[3].$m[4]);
 
-                if ($href === '' || preg_match('~^(https?:|//|mailto:|tel:|javascript:|data:|#)~i', $href)) {
+                if ($href === '' || preg_match('~^(https?:|//|mailto:|tel:|javascript:|data:|#)~i', self::decodeEntities($href))) {
                     return $m[0];
                 }
 
@@ -337,6 +337,16 @@ class GitHubReadme
             },
             $html
         ) ?? $html;
+    }
+
+    /**
+     * Attribute values may be entity-encoded (`https:&#x2F;&#x2F;github.com&#x2F;x.png`,
+     * emitted by sponsor/contributor bots); decode before the absolute-URL
+     * check or they get prefixed with the repo base.
+     */
+    private static function decodeEntities(string $value): string
+    {
+        return html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     /**
@@ -358,7 +368,7 @@ class GitHubReadme
         $rewrite = static function (string $src) use ($base): string {
             $src = trim($src);
 
-            if (preg_match('#^(https?://|//|data:)#i', $src)) {
+            if (preg_match('#^(https?://|//|data:)#i', self::decodeEntities($src))) {
                 return $src;
             }
 

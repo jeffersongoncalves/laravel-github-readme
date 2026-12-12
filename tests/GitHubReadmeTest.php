@@ -186,6 +186,18 @@ it('leaves protocol-relative image src untouched when rewriting assets', functio
     expect($out)->toContain('src="//cdn.example.com/logo.png"');
 });
 
+it('leaves entity-encoded absolute image src untouched when rewriting assets', function () {
+    $markdown = '<img src="https:&#x2F;&#x2F;github.com&#x2F;macstadium.png" width="60px">';
+
+    expect(GitHubReadme::rewriteRelativeAssets($markdown, 'owner/repo', 'main'))->toBe($markdown);
+});
+
+it('leaves entity-encoded protocol-relative hrefs untouched when rewriting links', function () {
+    $html = '<a href="&#x2F;&#x2F;example.com/x">x</a>';
+
+    expect(GitHubReadme::rewriteRelativeLinks($html, 'owner/repo', 'main'))->toBe($html);
+});
+
 it('marks external links with target blank and rel nofollow noopener', function () {
     $html = '<a href="https://example.com">External</a>';
 
